@@ -1,0 +1,64 @@
+<%- include('../../partials/header') %>
+
+    <main class="admin-dashboard">
+        <link rel="stylesheet" href="/css/style.css">
+
+        <div class="admin-dashboard-container">
+
+            <!-- Welcome -->
+            <section class="admin-welcome">
+                <div>
+                    <span class="admin-eyebrow">ESTETICA ADMINISTRATION</span>
+                    <h1>Welcome back, <%= currentUser.first_name %>!</h1>
+                    <p>Here's an overview of your store.</p>
+                </div>
+            </section>
+
+            <!-- Management -->
+            <section class="admin-management">
+
+                <div class="admin-section-heading">
+                    <span class="admin-eyebrow">STORE MANAGEMENT</span>
+                    <h2>Manage Your Store</h2>
+                </div>
+
+                <div class="admin-management-grid">
+
+                    <a href="/admin/products" class="admin-management-card">
+                        <h3>Products</h3>
+                        <p>Add, edit and manage your store products.</p>
+                        <span>Manage Products →</span>
+                    </a>
+
+                    <a href="/admin/categories" class="admin-management-card">
+                        <h3>Categories</h3>
+                        <p>Organise your products into categories.</p>
+                        <span>Manage Categories →</span>
+                    </a>
+
+                    <a href="/admin/orders" class="admin-management-card">
+                        <h3>Orders</h3>
+                        <p>View customer orders and update their status.</p>
+                        <span>Manage Orders →</span>
+                    </a>
+
+                    <a href="/admin/customers" class="admin-management-card">
+                        <h3>Customers</h3>
+                        <p>View and manage registered customers.</p>
+                        <span>Manage Customers →</span>
+                    </a>
+
+                    <a href="/admin/reviews" class="admin-management-card">
+                        <h3>Reviews</h3>
+                        <p>Review and manage customer feedback.</p>
+                        <span>Manage Reviews →</span>
+                    </a>
+
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+    <%- include('../../partials/footer') %>

@@ -1,0 +1,156 @@
+<%- include('../partials/header') %>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <main class="addresses-page">
+        <div class="addresses-container">
+
+            <!-- Page Heading -->
+            <div class="addresses-heading">
+                <div>
+                    <span class="addresses-eyebrow">YOUR ACCOUNT</span>
+                    <h1>My Addresses</h1>
+                    <p>Manage your delivery addresses for a smoother shopping experience.</p>
+                </div>
+
+                <a href="/addresses/new" class="add-address-btn">
+                    <span>+</span> Add New Address
+                </a>
+            </div>
+
+            <!-- Success Message -->
+            <% if (success) { %>
+                <div class="address-alert success-alert">
+                    <%= success %>
+                </div>
+                <% } %>
+
+                    <!-- Error Message -->
+                    <% if (error) { %>
+                        <div class="address-alert error-alert">
+                            <%= error %>
+                        </div>
+                        <% } %>
+
+                            <!-- Saved Addresses -->
+                            <% if (addresses && addresses.length> 0) { %>
+
+                                <div class="addresses-grid">
+
+                                    <% addresses.forEach(address=> { %>
+
+                                        <div class="address-card">
+
+                                            <div class="address-card-header">
+
+                                                <div class="recipient-info">
+                                                    <h3>
+                                                        <%= address.recipient_name %>
+                                                    </h3>
+                                                    <p>
+                                                        <%= address.phone %>
+                                                    </p>
+                                                </div>
+
+                                                <% if (address.is_default) { %>
+                                                    <span class="default-address-badge">
+                                                        ✓ Default Address
+                                                    </span>
+                                                    <% } %>
+
+                                            </div>
+
+                                            <div class="address-card-body">
+
+                                                <div class="address-details">
+                                                    <p>
+                                                        <%= address.address_line1 %>
+                                                    </p>
+
+                                                    <% if (address.address_line2) { %>
+                                                        <p>
+                                                            <%= address.address_line2 %>
+                                                        </p>
+                                                        <% } %>
+
+                                                            <p>
+                                                                <%= address.city %>,
+                                                                    <%= address.state %>
+                                                            </p>
+
+                                                            <% if (address.postal_code) { %>
+                                                                <p>
+                                                                    <%= address.postal_code %>
+                                                                </p>
+                                                                <% } %>
+
+                                                                    <p>
+                                                                        <%= address.country %>
+                                                                    </p>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="address-card-actions">
+
+                                                <a href="/addresses/<%= address.id %>/edit" class="edit-address-btn">
+                                                    Edit Address
+                                                </a>
+
+                                                <% if (!address.is_default) { %>
+
+                                                    <form action="/addresses/<%= address.id %>/default" method="POST">
+
+                                                        <button type="submit" class="set-default-btn">
+                                                            Set as Default
+                                                        </button>
+
+                                                    </form>
+
+                                                    <% } %>
+
+                                                        <form action="/addresses/<%= address.id %>/delete" method="POST"
+                                                            onsubmit="return confirm('Are you sure you want to delete this address?')">
+
+                                                            <button type="submit" class="delete-address-btn">
+                                                                Delete
+                                                            </button>
+
+                                                        </form>
+
+                                            </div>
+
+                                        </div>
+
+                                        <% }) %>
+
+                                </div>
+
+                                <% } else { %>
+
+                                    <!-- Empty Address State -->
+                                    <div class="empty-addresses">
+
+                                        <div class="empty-address-icon">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </div>
+
+                                        <h2>No Delivery Addresses Yet</h2>
+
+                                        <p>
+                                            You haven't saved any delivery addresses.
+                                            Add one to make your checkout experience easier.
+                                        </p>
+
+                                        <a href="/addresses/new" class="add-address-btn">
+                                            Add Your First Address
+                                        </a>
+
+                                    </div>
+
+                                    <% } %>
+
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>

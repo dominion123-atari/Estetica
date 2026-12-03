@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+
+<main class="newsletter-result">
+    <link rel="stylesheet" href="/css/style.css">
+
+    <div class="newsletter-result-content">
+
+        <% if (success) { %>
+
+            <h1>Thank You for Subscribing!</h1>
+
+            <p><%= message %></p>
+
+        <% } else { %>
+
+            <h1>Subscription Unsuccessful</h1>
+
+            <p><%= message %></p>
+
+        <% } %>
+
+        <a href="/" class="btn">Return to Home</a>
+
+    </div>
+
+</main>
+
+<%- include('../partials/footer') %>

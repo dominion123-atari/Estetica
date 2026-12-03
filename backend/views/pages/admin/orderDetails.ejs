@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Estetica Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../../partials/header') %>
+
+        <main class="admin-order-details">
+            <link rel="stylesheet" href="/css/style.css">
+
+            <div class="page-heading">
+                <h1>Order Details</h1>
+                <a href="/admin/orders">Back to Orders</a>
+            </div>
+
+            <section class="order-summary">
+                <h2>Order #<%= order.order_number %>
+                </h2>
+
+                <p>
+                    Current Status:
+                    <strong>
+                        <%= order.status %>
+                    </strong>
+                </p>
+
+                <p>
+                    Order Date:
+                    <%= new Date(order.placed_at).toLocaleDateString() %>
+                </p>
+
+                <% if (success==='status-updated' ) { %>
+                    <p class="success-message">Order status updated successfully!</p>
+                    <% } %>
+
+                        <% if (error==='status-update-failed' ) { %>
+                            <p class="error-message">Unable to update order status.</p>
+                            <% } %>
+
+                                <form action="/admin/orders/<%= order.id %>/status" method="POST"
+                                    class="order-status-form">
+                                    <label for="status">Update Order Status</label>
+
+                                    <select name="status" id="status" required>
+                                        <option value="pending" <%=order.status==='pending' ? 'selected' : '' %>>Pending
+                                        </option>
+                                        <option value="confirmed" <%=order.status==='confirmed' ? 'selected' : '' %>
+                                            >Confirmed</option>
+                                        <option value="processing" <%=order.status==='processing' ? 'selected' : '' %>
+                                            >Processing</option>
+                                        <option value="shipped" <%=order.status==='shipped' ? 'selected' : '' %>>Shipped
+                                        </option>
+                                        <option value="delivered" <%=order.status==='delivered' ? 'selected' : '' %>
+                                            >Delivered</option>
+                                        <option value="cancelled" <%=order.status==='cancelled' ? 'selected' : '' %>
+                                            >Cancelled</option>
+                                        <option value="refunded" <%=order.status==='refunded' ? 'selected' : '' %>
+                                            >Refunded</option>
+                                    </select>
+
+                                    <button type="submit">Update Status</button>
+                                </form>
+            </section>
+
+            <section class="customer-details">
+                <h3>Customer Information</h3>
+                <p>Name: <%= order.first_name %>
+                        <%= order.last_name %>
+                </p>
+                <p>Email: <%= order.email %>
+                </p>
+                <p>Phone: <%= order.recipient_phone %>
+                </p>
+            </section>
+
+            <section class="shipping-details">
+                <h3>Shipping Address</h3>
+                <p>
+                    <%= order.recipient_name %>
+                </p>
+                <p>
+                    <%= order.shipping_address_line1 %>
+                </p>
+                <p>
+                    <%= order.shipping_address_line2 || '' %>
+                </p>
+                <p>
+                    <%= order.shipping_city %>,
+                        <%= order.shipping_state %>
+                </p>
+                <p>
+                    <%= order.shipping_country %>
+                </p>
+            </section>
+
+            <section class="ordered-items">
+                <h3>Ordered Products</h3>
+
+                <% if (order.items && order.items.length> 0) { %>
+
+                    <% order.items.forEach(item=> { %>
+                        <div class="order-item">
+                            <h4>
+                                <%= item.product_name %>
+                            </h4>
+                            <p>SKU: <%= item.product_sku || 'N/A' %>
+                            </p>
+                            <p>Quantity: <%= item.quantity %>
+                            </p>
+                            <p>Unit Price: ₦<%= Number(item.unit_price).toLocaleString() %>
+                            </p>
+                            <p>Line Total: ₦<%= Number(item.line_total).toLocaleString() %>
+                            </p>
+                        </div>
+                        <% }) %>
+
+                            <% } else { %>
+                                <p>No products found for this order.</p>
+                                <% } %>
+            </section>
+
+            <section class="order-total">
+                <h3>Payment Summary</h3>
+                <p>Subtotal: ₦<%= Number(order.subtotal).toLocaleString() %>
+                </p>
+                <p>Shipping: ₦<%= Number(order.shipping_fee).toLocaleString() %>
+                </p>
+                <p>Discount: ₦<%= Number(order.discount_amount).toLocaleString() %>
+                </p>
+                <h3>Total: ₦<%= Number(order.total_amount).toLocaleString() %>
+                </h3>
+            </section>
+
+        </main>
+
+        <%- include('../../partials/footer') %>
+
+</body>
+
+</html>

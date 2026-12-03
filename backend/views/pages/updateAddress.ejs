@@ -1,0 +1,109 @@
+<%- include('../partials/header') %>
+
+<main class="add-address-page">
+<link rel="stylesheet" href="/css/style.css">
+<div class="add-address-container">
+
+    <div class="add-address-heading">
+        <a href="/addresses" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Back to Addresses
+        </a>
+
+        <h1>Edit Delivery Address</h1>
+        <p>Update your delivery information below.</p>
+    </div>
+
+    <% if (error) { %>
+        <div class="address-alert error-alert">
+            <%= error %>
+        </div>
+    <% } %>
+
+    <form action="/addresses/<%= address.id %>/edit"
+          method="POST"
+          class="add-address-form">
+
+        <div class="form-section">
+            <h3>Recipient Information</h3>
+
+            <div class="form-group">
+                <label for="recipient_name">Recipient Name *</label>
+                <input type="text" id="recipient_name"
+                       name="recipient_name"
+                       value="<%= address.recipient_name %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone"
+                       name="phone"
+                       value="<%= address.phone %>" required>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Delivery Information</h3>
+
+            <div class="form-group">
+                <label for="address_line1">Address Line 1 *</label>
+                <input type="text" id="address_line1"
+                       name="address_line1"
+                       value="<%= address.address_line1 %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address_line2">Address Line 2</label>
+                <input type="text" id="address_line2"
+                       name="address_line2"
+                       value="<%= address.address_line2 || '' %>">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input type="text" id="city"
+                           name="city"
+                           value="<%= address.city %>" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">State *</label>
+                    <input type="text" id="state"
+                           name="state"
+                           value="<%= address.state %>" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="postal_code">Postal Code</label>
+                    <input type="text" id="postal_code"
+                           name="postal_code"
+                           value="<%= address.postal_code || '' %>">
+                </div>
+
+                <div class="form-group">
+                    <label for="country">Country *</label>
+                    <input type="text" id="country"
+                           name="country"
+                           value="<%= address.country %>" required>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="/addresses" class="cancel-address-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="save-address-btn">
+                Update Address
+            </button>
+        </div>
+
+    </form>
+
+</div>
+</main>
+
+<%- include('../partials/footer') %>

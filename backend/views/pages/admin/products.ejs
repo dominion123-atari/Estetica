@@ -1,0 +1,145 @@
+<%- include('../../partials/header') %>
+
+    <main class="admin-products-page">
+        <link rel="stylesheet" href="/css/style.css">
+        <div class="admin-products-container">
+
+            <section class="admin-products-heading">
+                <div>
+                    <span class="admin-eyebrow">ESTETICA ADMINISTRATION</span>
+                    <h1>Product Management</h1>
+                    <p>Manage your store products and inventory.</p>
+                </div>
+
+                <a href="/admin/products/new" class="add-product-btn">
+                    + Add New Product
+                </a>
+            </section>
+
+            <section class="products-overview">
+                <div class="products-overview-card">
+                    <span>Total Products</span>
+                    <h2>
+                        <%= products.length %>
+                    </h2>
+                </div>
+            </section>
+
+            <section class="admin-products-table-section">
+
+                <div class="products-table-heading">
+                    <h2>All Products</h2>
+                    <input type="text" id="productSearch" placeholder="Search products...">
+                </div>
+
+                <% if (products.length> 0) { %>
+
+                    <div class="admin-products-table-wrapper">
+                        <table class="admin-products-table">
+                            <thead>
+                                <th>Actions</th>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Status</th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody id="productsTableBody">
+
+                                <% products.forEach(product=> { %>
+
+                                    <tr class="product-row">
+
+                                        <td>
+                                            <div class="admin-product-info">
+
+                                                <% if (product.primary_image) { %>
+                                                    <img src="<%= product.primary_image %>" alt="<%= product.name %>">
+                                                    <% } else { %>
+                                                        <div class="product-image-placeholder">
+                                                            No Image
+                                                        </div>
+                                                        <% } %>
+
+                                                            <div>
+                                                                <strong>
+                                                                    <%= product.name %>
+                                                                </strong>
+                                                                <small>SKU: <%= product.sku %></small>
+                                                            </div>
+
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <%= product.category_name || 'Uncategorized' %>
+                                        </td>
+
+                                        <td>
+                                            ₦<%= Number(product.price).toLocaleString('en-NG') %>
+                                        </td>
+
+                                        <td>
+                                            <%= product.stock_quantity %>
+                                        </td>
+
+                                        <td>
+                                            <span class="product-status status-<%= product.status %>">
+                                                <%= product.status %>
+                                            </span>
+                                        </td>
+
+                                        <td class="product-actions">
+                                            <a href="/admin/products/<%= product.id %>/edit" class="edit-product-btn">
+                                                Edit
+                                            </a>
+
+                                            <form action="/admin/products/<%= product.id %>/archive" method="POST"
+                                                onsubmit="return confirm('Are you sure you want to archive this product?');">
+                                                <button type="submit" class="archive-product-btn">
+                                                    Archive
+                                                </button>
+                                            </form>
+                                        </td>
+
+                                    </tr>
+
+                                    <% }) %>
+
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="admin-products-empty">
+                            <h3>No products yet</h3>
+                            <p>Your products will appear here once you add them.</p>
+                        </div>
+
+                        <% } %>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const productSearch = document.getElementById('productSearch');
+
+        productSearch.addEventListener('input', function () {
+            const searchValue = this.value.toLowerCase();
+
+            document.querySelectorAll('.product-row').forEach(row => {
+                row.style.display = row.textContent.toLowerCase().includes(searchValue)
+                    ? ''
+                    : 'none';
+            });
+        });
+    </script>
+
+    <%- include('../../partials/footer') %>

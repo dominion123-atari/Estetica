@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="product-details-page">
+
+        <a href="/products" class="back-link">&larr; Back to Products</a>
+
+        <% if (reviewSuccess) { %>
+            <div class="success-message">
+                Your review has been submitted and is awaiting approval.
+            </div>
+        <% } %>
+
+        <section class="product-details">
+
+            <div class="product-gallery">
+
+                <div class="main-product-image">
+                    <% if (images.length > 0) { %>
+                        <img
+                            id="mainProductImage"
+                            src="<%= images[0].image_url %>"
+                            alt="<%= images[0].alt_text || product.name %>"
+                        >
+                    <% } else { %>
+                        <div class="product-image-placeholder">
+                            No image available
+                        </div>
+                    <% } %>
+                </div>
+
+                <% if (images.length > 1) { %>
+                    <div class="product-thumbnails">
+                        <% images.forEach(image => { %>
+                            <button
+                                type="button"
+                                class="thumbnail-button"
+                                onclick="changeProductImage('<%= image.image_url %>')"
+                            >
+                                <img
+                                    src="<%= image.image_url %>"
+                                    alt="<%= image.alt_text || product.name %>"
+                                >
+                            </button>
+                        <% }) %>
+                    </div>
+                <% } %>
+
+            </div>
+
+            <div class="product-details-info">
+
+                <p class="product-category">
+                    <%= product.category_name || 'General' %>
+                </p>
+
+                <h1><%= product.name %></h1>
+
+                <div class="product-rating-summary">
+                    <% if (totalReviews > 0) { %>
+                        <span>
+                            <%= averageRating.toFixed(1) %> / 5
+                        </span>
+
+                        <span>
+                            (<%= totalReviews %> approved review(s))
+                        </span>
+                    <% } else { %>
+                        <span>No reviews yet</span>
+                    <% } %>
+                </div>
+
+                <p class="product-details-price">
+                    ₦<%= Number(product.price).toLocaleString('en-NG') %>
+                </p>
+
+                <% if (product.compare_at_price && Number(product.compare_at_price) > Number(product.price)) { %>
+                    <p class="product-old-price">
+                        ₦<%= Number(product.compare_at_price).toLocaleString('en-NG') %>
+                    </p>
+                <% } %>
+
+                <div class="product-description">
+                    <h3>Product Description</h3>
+                    <p><%= product.description || 'No description available.' %></p>
+                </div>
+
+                <div class="product-stock">
+                    <% if (product.stock_quantity > 0) { %>
+                        <p>In Stock: <%= product.stock_quantity %></p>
+                    <% } else { %>
+                        <p>Currently Out of Stock</p>
+                    <% } %>
+                </div>
+
+                <% if (product.stock_quantity > 0) { %>
+                    <form action="/cart/items" method="POST" class="add-to-cart-form">
+
+                        <input
+                            type="hidden"
+                            name="productId"
+                            value="<%= product.id %>"
+                        >
+
+                        <label for="quantity">Quantity</label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            max="<%= product.stock_quantity %>"
+                            required
+                        >
+
+                        <button type="submit" class="btn-primary">
+                            Add to Cart
+                        </button>
+
+                    </form>
+                <% } %>
+
+            </div>
+
+        </section>
+
+        <section class="product-reviews">
+
+            <div class="reviews-heading">
+                <h2>Customer Reviews</h2>
+
+                <p>
+                    <%= totalReviews %> approved review(s)
+                </p>
+            </div>
+
+            <% if (reviews.length > 0) { %>
+
+                <div class="reviews-list">
+
+                    <% reviews.forEach(review => { %>
+
+                        <article class="review-card">
+
+                            <h3><%= review.title || 'Customer Review' %></h3>
+
+                            <p class="review-rating">
+                                <%= review.rating %> / 5
+                            </p>
+
+                            <p><%= review.comment %></p>
+
+                            <p class="review-author">
+                                By <%= review.first_name %>
+                                <%= review.last_name %>
+                            </p>
+
+                            <small>
+                                <%= new Date(review.created_at).toLocaleDateString('en-NG') %>
+                            </small>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-reviews">
+                    <p>No approved reviews yet. Be the first to share your experience!</p>
+                </div>
+
+            <% } %>
+
+        </section>
+
+        <% if (currentUser && currentUser.role === 'customer') { %>
+
+            <section class="write-review">
+
+                <h2>Write a Review</h2>
+
+                <form
+                    action="/api/reviews/products/<%= product.id %>"
+                    method="POST"
+                >
+
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+
+                        <select id="rating" name="rating" required>
+                            <option value="">Select a rating</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very Good</option>
+                            <option value="3">3 - Good</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Review Title</label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            maxlength="150"
+                            placeholder="Give your review a title"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comment">Your Review</label>
+
+                        <textarea
+                            id="comment"
+                            name="comment"
+                            rows="5"
+                            required
+                            placeholder="Share your experience with this product..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Submit Review
+                    </button>
+
+                </form>
+
+                <p>Your review will appear after admin approval.</p>
+
+            </section>
+
+        <% } else if (!currentUser) { %>
+
+            <p class="login-to-review">
+                <a href="/login">Log in</a> as a customer to write a review.
+            </p>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+    <script>
+        function changeProductImage(imageUrl) {
+            document.getElementById('mainProductImage').src = imageUrl;
+        }
+    </script>
+    <script src="ui.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Address | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="add-address-page">
+        <div class="add-address-container">
+
+            <div class="add-address-heading">
+                <a href="/addresses" class="back-link">
+                    &larr; Back to Addresses
+                </a>
+
+                <h1>Add New Address</h1>
+                <p>Enter your delivery details below.</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="address-alert error-alert">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/addresses"
+                  method="POST"
+                  class="add-address-form">
+
+                <div class="form-section">
+                    <h3>Recipient Information</h3>
+
+                    <div class="form-group">
+                        <label for="recipient_name">Recipient Name *</label>
+                        <input
+                            type="text"
+                            id="recipient_name"
+                            name="recipient_name"
+                            value="<%= formData.recipient_name || '' %>"
+                            placeholder="Enter recipient's full name"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="<%= formData.phone || '' %>"
+                            placeholder="Enter phone number"
+                            required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Delivery Address</h3>
+
+                    <div class="form-group">
+                        <label for="address_line1">Address Line 1 *</label>
+                        <input
+                            type="text"
+                            id="address_line1"
+                            name="address_line1"
+                            value="<%= formData.address_line1 || '' %>"
+                            placeholder="Street address"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address_line2">Address Line 2</label>
+                        <input
+                            type="text"
+                            id="address_line2"
+                            name="address_line2"
+                            value="<%= formData.address_line2 || '' %>"
+                            placeholder="Apartment, suite, landmark (optional)">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input
+                                type="text"
+                                id="city"
+                                name="city"
+                                value="<%= formData.city || '' %>"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="state">State *</label>
+                            <input
+                                type="text"
+                                id="state"
+                                name="state"
+                                value="<%= formData.state || '' %>"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="postal_code">Postal Code</label>
+                            <input
+                                type="text"
+                                id="postal_code"
+                                name="postal_code"
+                                value="<%= formData.postal_code || '' %>">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="country">Country *</label>
+                            <input
+                                type="text"
+                                id="country"
+                                name="country"
+                                value="<%= formData.country || 'Nigeria' %>"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="default-address-option">
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="is_default"
+                            value="1"
+                            <%= formData.is_default === '1' ? 'checked' : '' %>>
+                        Set as my default delivery address
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/addresses" class="cancel-address-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="save-address-btn">
+                        Save Address
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<%- include('../../partials/header') %>
+
+<main class="profile-page">
+    <link rel="stylesheet" href="/css/style.css"> 
+
+    <div class="profile-container">
+
+        <div class="profile-heading">
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and account security.</p>
+            </div>
+
+            <a href="/customer/dashboard" class="back-link">
+                Back to Dashboard
+            </a>
+        </div>
+
+        <!-- Notifications -->
+        <div id="profileMessage" class="profile-message" hidden></div>
+
+        <!-- Personal Information -->
+        <section class="profile-card">
+
+            <div class="section-heading">
+                <h2>Personal Information</h2>
+                <p>Your account details.</p>
+            </div>
+
+            <div class="profile-information">
+
+                <div class="profile-detail">
+                    <span>First Name</span>
+                    <strong><%= currentUser.first_name %></strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Last Name</span>
+                    <strong><%= currentUser.last_name %></strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Email Address</span>
+                    <strong><%= currentUser.email %></strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Phone Number</span>
+                    <strong><%= currentUser.phone || 'Not provided' %></strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Edit Profile -->
+        <section class="profile-card">
+
+            <div class="section-heading">
+                <h2>Edit Profile</h2>
+                <p>Update your personal information.</p>
+            </div>
+
+            <form id="editProfileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="first_name">First Name</label>
+
+                        <input
+                            type="text"
+                            id="first_name"
+                            name="first_name"
+                            value="<%= currentUser.first_name %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last_name">Last Name</label>
+
+                        <input
+                            type="text"
+                            id="last_name"
+                            name="last_name"
+                            value="<%= currentUser.last_name %>"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            value="<%= currentUser.email %>"
+                            disabled
+                        >
+
+                        <small>Email address cannot be changed here.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            value="<%= currentUser.phone || '' %>"
+                        >
+                    </div>
+
+                </div>
+
+                <button type="submit" class="profile-btn">
+                    Save Changes
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Change Password -->
+        <section class="profile-card">
+
+            <div class="section-heading">
+                <h2>Change Password</h2>
+                <p>Keep your account secure with a strong password.</p>
+            </div>
+
+            <form id="changePasswordForm">
+
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        name="currentPassword"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        name="newPassword"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        name="confirmPassword"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="profile-btn">
+                    Update Password
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<script>
+
+// Display success and error messages
+function showProfileMessage(message, type) {
+
+    const messageBox = document.getElementById('profileMessage');
+
+    messageBox.textContent = message;
+    messageBox.className = `profile-message ${type}`;
+    messageBox.hidden = false;
+
+}
+
+
+// Update Profile
+document.getElementById('editProfileForm').addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const formData = {
+        first_name: document.getElementById('first_name').value,
+        last_name: document.getElementById('last_name').value,
+        phone: document.getElementById('phone').value
+    };
+
+    try {
+
+        const response = await fetch('/profile', {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Unable to update profile.');
+        }
+
+        showProfileMessage(result.message, 'success');
+
+        setTimeout(() => {
+            window.location.reload();
+        }, 1000);
+
+    } catch (error) {
+
+        showProfileMessage(error.message, 'error');
+
+    }
+
+});
+
+
+// Change Password
+document.getElementById('changePasswordForm').addEventListener('submit', async function(e) {
+
+    e.preventDefault();
+
+    const currentPassword = document.getElementById('currentPassword').value;
+    const newPassword = document.getElementById('newPassword').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if (newPassword !== confirmPassword) {
+        showProfileMessage('New passwords do not match.', 'error');
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        showProfileMessage('Password must contain at least 8 characters.', 'error');
+        return;
+    }
+
+    try {
+
+        const response = await fetch('/password', {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                currentPassword,
+                newPassword
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message || 'Unable to change password.');
+        }
+
+        showProfileMessage(result.message, 'success');
+
+        document.getElementById('changePasswordForm').reset();
+
+    } catch (error) {
+
+        showProfileMessage(error.message, 'error');
+
+    }
+
+});
+
+</script>
+
+
+<%- include('../../partials/footer') %>

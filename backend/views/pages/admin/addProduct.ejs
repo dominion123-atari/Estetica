@@ -1,0 +1,122 @@
+<%- include('../../partials/header') %>
+
+    <main class="admin-add-product">
+        <link rel="stylesheet" href="/css/style.css">
+        <div class="admin-add-product-container">
+
+            <div class="add-product-heading">
+                <div>
+                    <span class="admin-eyebrow">STORE MANAGEMENT</span>
+                    <h1>Add New Product</h1>
+                    <p>Enter the details of your new product below.</p>
+                </div>
+
+                <a href="/admin/products" class="back-products-btn">
+                    Back to Products
+                </a>
+            </div>
+
+            <form action="/admin/products" method="POST" class="add-product-form" enctype="multipart/form-data">
+
+                <div class="form-section">
+                    <h2>Basic Information</h2>
+
+                    <div class="form-group">
+                        <label for="name">Product Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter product name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product_image">Product Image</label>
+                        <input type="file" id="product_image" name="product_image"
+                            accept="image/jpeg,image/png,image/webp">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>SKU</label>
+                            <input type="text" name="sku" required>
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Description</label>
+                        <textarea name="description" rows="5"></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Product Category</h2>
+
+                    <div class="form-group">
+                        <label>Category</label>
+
+                        <select name="category_id">
+                            <option value="">Select Category</option>
+
+                            <% categories.forEach(category=> { %>
+                                <option value="<%= category.id %>">
+                                    <%= category.name %>
+                                </option>
+                                <% }) %>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Pricing and Inventory</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Price (₦)</label>
+                            <input type="number" name="price" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Compare-at Price (₦)</label>
+                            <input type="number" name="compare_at_price" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Stock Quantity</label>
+                            <input type="number" name="stock_quantity" min="0" value="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" name="weight_kg" min="0" step="0.01">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Product Settings</h2>
+
+                    <div class="form-group">
+                        <label>Product Status</label>
+
+                        <select name="status">
+                            <option value="draft">Draft</option>
+                            <option value="active">Active</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" name="is_featured" value="1">
+                        <label>Mark as Featured Product</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="save-product-btn">
+                    Save Product
+                </button>
+
+            </form>
+
+        </div>
+    </main>
+
+    <%- include('../../partials/footer') %>

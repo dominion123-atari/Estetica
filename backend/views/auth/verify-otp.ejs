@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-layout">
+
+    <aside class="auth-aside">
+
+        <a href="/" class="brand-logo" aria-label="Back to Estetica store">
+
+            <span class="logo-icon" aria-hidden="true">E</span>
+
+            <span class="logo-text">
+                <strong>Estetica</strong>
+                <small>Everyday living</small>
+            </span>
+
+        </a>
+
+
+        <div class="auth-aside-copy">
+
+            <h2>Check your inbox.</h2>
+
+            <p>
+                We've sent a verification code to the email
+                address associated with your Estetica account.
+                Enter the code to continue.
+            </p>
+
+        </div>
+
+
+        <p class="auth-aside-note">
+
+            <svg class="icon icon-sm" aria-hidden="true">
+                <use href="#i-truck"/>
+            </svg>
+
+            Free shipping on orders over ₦50,000
+
+        </p>
+
+    </aside>
+
+
+    <main class="auth-main" id="main">
+
+        <div class="auth-container">
+
+            <h1>Verify your email</h1>
+
+            <p class="auth-lead">
+                Enter the six-digit verification code sent to your
+                email address. The code expires after 10 minutes.
+            </p>
+
+
+            <% if (error) { %>
+
+                <div class="alert alert-error" role="alert">
+                    <%= error %>
+                </div>
+
+            <% } %>
+
+
+            <% if (success) { %>
+
+                <div class="alert alert-success" role="status">
+                    <%= success %>
+                </div>
+
+            <% } %>
+
+
+            <form action="/verify-otp" method="POST" data-prevent-double>
+
+                <div class="form-group">
+
+                    <label for="otp">Verification code</label>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        name="otp"
+                        class="otp-input"
+                        placeholder="000000"
+                        maxlength="6"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        autocomplete="one-time-code"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn btn-primary btn-lg btn-block">
+
+                    Verify code
+
+                </button>
+
+            </form>
+
+
+            <p class="auth-links">
+                <a href="/forgot-password">Back to forgot password</a>
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="/js/ui.js" defer></script>
+
+</body>
+</html>

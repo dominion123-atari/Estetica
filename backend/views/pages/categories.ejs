@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="categories-page">
+
+        <section class="page-heading">
+            <h1>Shop by Category</h1>
+            <p>Explore our collection and discover something you'll love.</p>
+        </section>
+
+        <section class="categories-container">
+
+            <% if (categories.length > 0) { %>
+
+                <div class="categories-grid">
+
+                    <% categories.forEach(category => { %>
+
+                        <article class="category-card">
+
+                            <a href="/products?category=<%= category.id %>">
+
+                                <% if (category.image_url) { %>
+
+                                    <img
+                                        src="<%= category.image_url %>"
+                                        alt="<%= category.name %>"
+                                    >
+
+                                <% } %>
+
+                                <div class="category-info">
+
+                                    <h2><%= category.name %></h2>
+
+                                    <% if (category.description) { %>
+                                        <p><%= category.description %></p>
+                                    <% } %>
+
+                                    <span>Explore Category →</span>
+
+                                </div>
+
+                            </a>
+
+                        </article>
+
+                    <% }) %>
+
+                </div>
+
+            <% } else { %>
+
+                <div class="empty-state">
+                    <h2>No Categories Available</h2>
+                    <p>We're currently updating our collections. Please check back later.</p>
+                    <a href="/products">Browse Products</a>
+                </div>
+
+            <% } %>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

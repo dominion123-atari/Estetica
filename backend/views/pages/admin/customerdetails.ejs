@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details | Estetica Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../../partials/header') %>
+
+    <main class="admin-page">
+
+        <div class="admin-section-heading">
+            <span class="admin-eyebrow">STORE MANAGEMENT</span>
+            <h1>Customer Details</h1>
+            <p>View and manage registered customer information.</p>
+        </div>
+
+        <section class="admin-management-card">
+
+            <h2>
+                <%= customer.first_name %>
+                <%= customer.last_name %>
+            </h2>
+
+            <!-- Success and Error Messages -->
+
+            <% if (success === 'status-updated') { %>
+                <p class="success-message">
+                    Customer status updated successfully.
+                </p>
+            <% } %>
+
+            <% if (error === 'invalid-status') { %>
+                <p class="error-message">
+                    Invalid customer status.
+                </p>
+            <% } %>
+
+            <% if (error === 'update-failed') { %>
+                <p class="error-message">
+                    Unable to update customer status.
+                </p>
+            <% } %>
+
+
+            <!-- Customer Information -->
+
+            <div class="customer-details">
+
+                <p>
+                    <strong>Customer ID:</strong>
+                    <%= customer.id %>
+                </p>
+
+                <p>
+                    <strong>First Name:</strong>
+                    <%= customer.first_name %>
+                </p>
+
+                <p>
+                    <strong>Last Name:</strong>
+                    <%= customer.last_name %>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <%= customer.email %>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <%= customer.phone || 'Not provided' %>
+                </p>
+
+                <p>
+                    <strong>Account Status:</strong>
+                    <%= customer.status %>
+                </p>
+
+                <p>
+                    <strong>Registration Date:</strong>
+                    <%= new Date(customer.created_at).toLocaleDateString() %>
+                </p>
+
+            </div>
+
+
+            <!-- Customer Status Management -->
+
+            <section class="customer-status-section">
+
+                <h3>Manage Customer Status</h3>
+
+                <p>
+                    Current Status:
+                    <strong><%= customer.status %></strong>
+                </p>
+
+                <form
+                    action="/admin/customers/<%= customer.id %>/status"
+                    method="POST">
+
+                    <label for="status">
+                        Change Account Status
+                    </label>
+
+                    <select name="status" id="status" required>
+
+                        <option value="active"
+                            <%= customer.status === 'active' ? 'selected' : '' %>>
+                            Active
+                        </option>
+
+                        <option value="inactive"
+                            <%= customer.status === 'inactive' ? 'selected' : '' %>>
+                            Inactive
+                        </option>
+
+                        <option value="suspended"
+                            <%= customer.status === 'suspended' ? 'selected' : '' %>>
+                            Suspended
+                        </option>
+
+                    </select>
+
+                    <button type="submit">
+                        Update Status
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <a href="/admin/customers">
+                ← Back to Customers
+            </a>
+
+        </section>
+
+    </main>
+
+    <%- include('../../partials/footer') %>
+
+</body>
+</html>

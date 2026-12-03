@@ -1,0 +1,16 @@
+const express = require('express');
+const router = express.Router();
+
+const categoryController = require('../controllers/categoryController');
+const { isAuthenticated, isAdmin } = require('../middleware/userMiddleware');
+
+// Public category routes
+router.get('/', categoryController.getAllCategories);
+router.get('/:id', categoryController.getCategoryById);
+
+// Admin-only category management routes
+router.post('/', isAuthenticated, isAdmin, categoryController.createCategory);
+router.put('/:id', isAuthenticated, isAdmin, categoryController.updateCategory);
+router.delete('/:id', isAuthenticated, isAdmin, categoryController.deleteCategory);
+
+module.exports = router;

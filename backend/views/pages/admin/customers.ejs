@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers | Estetica Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../../partials/header') %>
+
+        <main class="admin-page customers-page">
+
+            <div class="admin-section-heading customers-heading">
+                <span class="admin-eyebrow">STORE MANAGEMENT</span>
+                <h1>Customers</h1>
+                <p>View and manage registered customers.</p>
+            </div>
+
+            <div class="admin-management-card customers-card">
+
+                <div class="customers-card-header">
+                    <div>
+                        <span class="admin-eyebrow">CUSTOMER DIRECTORY</span>
+                        <h2>Registered Customers</h2>
+                        <p>Manage and review your store's customer accounts.</p>
+                    </div>
+
+                    <div class="customers-total">
+                        <span>Total Customers</span>
+                        <strong>
+                            <%= customers.length %>
+                        </strong>
+                    </div>
+                </div>
+
+                <% if (customers.length===0) { %>
+
+                    <div class="customers-empty">
+                        <h3>No customers yet</h3>
+                        <p>Registered customers will appear here when they create an account.</p>
+                    </div>
+
+                    <% } else { %>
+
+                        <div class="customers-table-wrapper">
+                            <div class="table-responsive">
+
+                                <table class="customers-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Customer</th>
+                                            <th>Email Address</th>
+                                            <th>Phone</th>
+                                            <th>Status</th>
+                                            <th>Registered</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                        <% customers.forEach(customer=> { %>
+
+                                            <tr>
+
+                                                <td>
+                                                    <%= customer.id %>
+                                                </td>
+
+                                                <td>
+                                                    <a href="/admin/customers/<%= customer.id %>">
+                                                        <%= customer.first_name %>
+                                                            <%= customer.last_name %>
+                                                    </a>
+                                                </td>
+
+                                                <td>
+                                                    <%= customer.email %>
+                                                </td>
+
+                                                <td>
+                                                    <%= customer.phone || 'Not provided' %>
+                                                </td>
+
+                                                <td>
+                                                    <%= customer.status %>
+                                                </td>
+
+                                                <td>
+                                                    <%= new Date(customer.created_at).toLocaleDateString() %>
+                                                </td>
+
+                                            </tr>
+
+                                            <% }) %>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                            <% } %>
+
+                                <a href="/admin/dashboard">Back to Dashboard</a>
+
+                        </div>
+
+        </main>
+
+        <%- include('../../partials/footer') %>
+
+</body>
+
+</html>

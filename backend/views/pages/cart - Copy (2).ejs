@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <% const cartTotal=items.reduce((total, item)=> {
+            return total + (Number(item.price) * Number(item.quantity));
+            }, 0);
+
+            const orderDetails = items.map((item, index) => {
+            const subtotal = Number(item.price) * Number(item.quantity);
+
+            return `${index + 1}. ${item.name}
+            Quantity: ${item.quantity}
+            Price: ₦${Number(item.price).toLocaleString('en-NG')}
+            Subtotal: ₦${subtotal.toLocaleString('en-NG')}`;
+            }).join('\n\n');
+
+            const whatsappMessage = `Hello Estetica!
+
+            I would like to place an order.
+
+            MY ORDER:
+            ${orderDetails}
+
+            TOTAL: ₦${cartTotal.toLocaleString('en-NG')}
+
+            Please confirm my order and provide further details.
+
+            Thank you!`;
+
+            const whatsappLink = `https://wa.me/2349126820100?text=${encodeURIComponent(whatsappMessage)}`;
+            %>
+
+            <main class="cart-page">
+                <div class="cart-heading">
+                    <p class="eyebrow">YOUR SELECTION</p>
+                    <h1>Your Shopping Cart</h1>
+                    <p>Review your items before continuing.</p>
+                </div>
+
+                <% if (success==='added' ) { %>
+                    <div class="cart-notice success">Product added to your cart successfully.</div>
+                    <% } else if (success==='updated' ) { %>
+                        <div class="cart-notice success">Cart quantity updated.</div>
+                        <% } else if (success==='removed' ) { %>
+                            <div class="cart-notice success">Product removed from your cart.</div>
+                            <% } %>
+
+                                <% if (error) { %>
+                                    <div class="cart-notice error">
+                                        <% if (error==='invalid-quantity' ) { %>
+                                            Please enter a valid quantity.
+                                            <% } else if (error==='item-not-found' ) { %>
+                                                That item could not be found in your cart.
+                                                <% } else { %>
+                                                    Something went wrong. Please try again.
+                                                    <% } %>
+                                    </div>
+                                    <% } %>
+
+                                        <% if (items.length> 0) { %>
+                                            <div class="cart-layout">
+
+                                                <section class="cart-items">
+                                                    <% items.forEach(item=> { %>
+                                                        <article class="cart-item">
+
+                                                            <div class="cart-item-image">
+                                                                <% if (item.image_url) { %>
+                                                                    <img src="<%= item.image_url %>"
+                                                                        alt="<%= item.name %>">
+                                                                    <% } else { %>
+                                                                        <span>No image</span>
+                                                                        <% } %>
+                                                            </div>
+
+                                                            <div class="cart-item-details">
+                                                                <h2>
+                                                                    <%= item.name %>
+                                                                </h2>
+
+                                                                <p class="cart-item-price">
+                                                                    ₦<%= Number(item.price).toLocaleString('en-NG') %>
+                                                                </p>
+
+                                                                <form action="/cart/items/update" method="POST">
+                                                                    <input type="hidden" name="productId"
+                                                                        value="<%= item.product_id %>">
+
+                                                                    <input type="number" name="quantity"
+                                                                        value="<%= item.quantity %>" min="1" required>
+
+                                                                    <button type="submit">Update</button>
+                                                                </form>
+
+                                                                <form action="/cart/items/<%= item.product_id %>/remove"
+                                                                    method="POST">
+                                                                    <button type="submit"
+                                                                        class="cart-remove-button">Remove</button>
+                                                                </form>
+                                                            </div>
+
+                                                            <div class="cart-item-subtotal">
+                                                                <span>Subtotal</span>
+                                                                <strong>
+                                                                    ₦<%= (Number(item.price) *
+                                                                        Number(item.quantity)).toLocaleString('en-NG')
+                                                                        %>
+                                                                </strong>
+                                                            </div>
+
+                                                        </article>
+                                                        <% }) %>
+                                                </section>
+
+                                                <aside class="cart-summary">
+                                                    <h2>Order Summary</h2>
+
+                                                    <div class="cart-summary-row">
+                                                        <span>Items</span>
+                                                        <span>
+                                                            <%= items.length %>
+                                                        </span>
+                                                    </div>
+
+                                                    <div class="cart-summary-row cart-total">
+                                                        <span>Subtotal</span>
+                                                        <strong>
+                                                            ₦<%= items.reduce((total, item)=>
+                                                                total + Number(item.price) * Number(item.quantity), 0
+                                                                ).toLocaleString('en-NG') %>
+                                                        </strong>
+                                                    </div>
+
+                                                    <p class="cart-summary-note">
+                                                        Shipping will be considered during checkout.
+                                                    </p>
+
+                                                    <a href="/products" class="btn-primary cart-continue-button">
+                                                        Continue Shopping
+                                                    </a>
+
+                                                    <a href="/checkout" class="btn-secondary cart-checkout-button">
+                                                        Proceed to Checkout
+                                                    </a>
+
+                                                    <a href="<%= whatsappLink %>" class="whatsapp-order-button"
+                                                        target="_blank" rel="noopener noreferrer">
+
+                                                        <i class="fa-brands fa-whatsapp"></i>
+                                                        Order via WhatsApp
+
+                                                    </a>
+                                                </aside>
+
+                                            </div>
+
+                                            <% } else { %>
+                                                <section class="empty-cart">
+                                                    <h2>Your cart is empty</h2>
+                                                    <p>You haven't added any products yet.</p>
+                                                    <a href="/products" class="btn-primary">Explore Products</a>
+                                                </section>
+                                                <% } %>
+
+            </main>
+
+            <%- include('../partials/footer') %>
+
+</body>
+
+</html>

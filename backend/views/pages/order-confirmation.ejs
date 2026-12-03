@@ -1,0 +1,169 @@
+<%- include('../partials/header') %>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <main class="confirmation-page">
+
+        <section class="confirmation-container">
+
+            <!-- Success Message -->
+            <div class="success-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12.5L10 17L19 7" fill="none" stroke="currentColor" stroke-width="2.5"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+
+            <h1>Order Placed Successfully!</h1>
+
+            <p>
+                Thank you for shopping with Estetica.
+                Your order has been received and is being processed.
+            </p>
+            </div>
+
+            <!-- Order Information -->
+            <div class="confirmation-card">
+
+                <div class="confirmation-header">
+                    <div>
+                        <span class="confirmation-label">Order Number</span>
+                        <h2>
+                            <%= order.order_number %>
+                        </h2>
+                    </div>
+
+                    <div class="order-status">
+                        <%= order.status || 'Pending' %>
+                    </div>
+                </div>
+
+                <div class="confirmation-divider"></div>
+
+                <!-- Order Items -->
+                <div class="confirmation-section">
+                    <h3>Order Summary</h3>
+
+                    <div class="confirmation-items">
+
+                        <% items.forEach(item=> { %>
+
+                            <div class="confirmation-item">
+
+                                <div class="confirmation-item-info">
+                                    <h4>
+                                        <%= item.product_name %>
+                                    </h4>
+
+                                    <p>
+                                        Quantity: <%= item.quantity %>
+                                    </p>
+                                </div>
+
+                                <div class="confirmation-item-price">
+                                    ₦<%= Number(item.line_total).toLocaleString('en-NG', { minimumFractionDigits: 2,
+                                        maximumFractionDigits: 2 }) %>
+                                </div>
+
+                            </div>
+
+                            <% }) %>
+
+                    </div>
+                </div>
+
+                <div class="confirmation-divider"></div>
+
+                <!-- Price Breakdown -->
+                <div class="confirmation-section">
+
+                    <h3>Payment Summary</h3>
+
+                    <div class="confirmation-summary-row">
+                        <span>Subtotal</span>
+                        <span>
+                            ₦<%= Number(order.subtotal).toLocaleString('en-NG', { minimumFractionDigits: 2,
+                                maximumFractionDigits: 2 }) %>
+                        </span>
+                    </div>
+
+                    <div class="confirmation-summary-row">
+                        <span>Shipping Fee</span>
+                        <span>
+                            ₦<%= Number(order.shipping_fee).toLocaleString('en-NG', { minimumFractionDigits: 2,
+                                maximumFractionDigits: 2 }) %>
+                        </span>
+                    </div>
+
+                    <div class="confirmation-summary-row total-row">
+                        <strong>Total</strong>
+                        <strong>
+                            ₦<%= Number(order.total_amount).toLocaleString('en-NG', { minimumFractionDigits: 2,
+                                maximumFractionDigits: 2 }) %>
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="confirmation-divider"></div>
+
+                <!-- Delivery Information -->
+                <div class="confirmation-section">
+
+                    <h3>Delivery Information</h3>
+
+                    <div class="delivery-details">
+                        <p><strong>
+                                <%= order.shipping_name %>
+                            </strong></p>
+                        <p>
+                            <%= order.shipping_phone %>
+                        </p>
+                        <p>
+                            <%= order.shipping_address_line1 %>
+                        </p>
+
+                        <% if (order.shipping_address_line2) { %>
+                            <p>
+                                <%= order.shipping_address_line2 %>
+                            </p>
+                            <% } %>
+
+                                <p>
+                                    <%= order.shipping_city %>,
+                                        <%= order.shipping_state %>
+                                </p>
+
+                                <% if (order.shipping_postal_code) { %>
+                                    <p>
+                                        <%= order.shipping_postal_code %>
+                                    </p>
+                                    <% } %>
+
+                                        <p>
+                                            <%= order.shipping_country || 'Nigeria' %>
+                                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div class="confirmation-actions">
+
+                <a href="/products" class="continue-shopping-btn">
+                    Continue Shopping
+                </a>
+
+                <a href="/orders" class="view-orders-btn">
+                    View My Orders
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer') %>

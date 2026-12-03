@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Estetica | Quality Products for Everyday Living</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <meta name="description"
+        content="Discover fashion, electronics, shoes, accessories, and everyday essentials at Estetica.">
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <main>
+            <!-- Hero Carousel -->
+            <section class="hero-carousel" aria-label="Featured promotions">
+
+                <div class="hero-track">
+
+                    <!-- Slide 1 -->
+                    <article class="hero-slide active">
+                        <div class="hero-content">
+                            <span class="hero-eyebrow">DISCOVER ESTETICA</span>
+
+                            <h1>
+                                Elevate Your<br>
+                                Everyday <span>Style.</span>
+                            </h1>
+
+                            <p>
+                                Discover quality products selected to make
+                                everyday living better.
+                            </p>
+
+                            <a href="/products" class="btn btn-primary">
+                                Shop Collection <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-visual hero-visual-one">
+                            <span class="hero-decoration">EST.</span>
+                        </div>
+                    </article>
+
+                    <!-- Slide 2 -->
+                    <article class="hero-slide">
+                        <div class="hero-content">
+                            <span class="hero-eyebrow">YOUR NEXT FAVOURITE</span>
+
+                            <h1>
+                                Find Something<br>
+                                <span>Wonderful.</span>
+                            </h1>
+
+                            <p>
+                                Explore our growing collection of products
+                                for you and your home.
+                            </p>
+
+                            <a href="/products" class="btn btn-primary">
+                                Explore Products <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-visual hero-visual-two">
+                            <span class="hero-decoration">DISCOVER</span>
+                        </div>
+                    </article>
+
+                    <!-- Slide 3 -->
+                    <article class="hero-slide">
+                        <div class="hero-content">
+                            <span class="hero-eyebrow">SHOP WITH CONFIDENCE</span>
+
+                            <h1>
+                                Quality Meets<br>
+                                <span>Value.</span>
+                            </h1>
+
+                            <p>
+                                Shop everyday essentials in one convenient place.
+                            </p>
+
+                            <a href="/products" class="btn btn-primary">
+                                Start Shopping <span aria-hidden="true">→</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-visual hero-visual-three">
+                            <span class="hero-decoration">ESTETICA</span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <button type="button" class="hero-arrow hero-prev" aria-label="Previous slide">&#8592;</button>
+
+                <button type="button" class="hero-arrow hero-next" aria-label="Next slide">&#8594;</button>
+
+                <div class="hero-controls" aria-label="Choose a slide">
+                    <button class="hero-dot active" type="button" aria-label="Show slide 1"
+                        aria-pressed="true"></button>
+
+                    <button class="hero-dot" type="button" aria-label="Show slide 2" aria-pressed="false"></button>
+
+                    <button class="hero-dot" type="button" aria-label="Show slide 3" aria-pressed="false"></button>
+                </div>
+
+            </section>
+
+            <!-- Categories -->
+            <section class="categories-section container">
+
+                <div class="category-list">
+
+                    <% if (typeof categories !=='undefined' && categories.length) { %>
+
+                        <% categories.forEach(category=> { %>
+
+                            <a href="/products?category=<%= encodeURIComponent(category.slug) %>" class="category-item">
+                                <div class="category-icon">
+                                    <% if (category.image_url) { %>
+                                        <img src="<%= category.image_url %>" alt="">
+                                        <% } else { %>
+                                            <span aria-hidden="true">◇</span>
+                                            <% } %>
+                                </div>
+
+                                <span>
+                                    <%= category.name %>
+                                </span>
+                            </a>
+
+                            <% }) %>
+
+                                <% } else { %>
+
+                                    <a href="/products?category=fashion" class="category-item">
+                                        <div class="category-icon">👕</div>
+                                        <span>Fashion</span>
+                                    </a>
+
+                                    <a href="/products?category=electronics" class="category-item">
+                                        <div class="category-icon">📱</div>
+                                        <span>Electronics</span>
+                                    </a>
+
+                                    <a href="/products?category=home-living" class="category-item">
+                                        <div class="category-icon">⌂</div>
+                                        <span>Home &amp; Living</span>
+                                    </a>
+
+                                    <a href="/products?category=beauty" class="category-item">
+                                        <div class="category-icon">✿</div>
+                                        <span>Beauty &amp; Personal Care</span>
+                                    </a>
+
+                                    <a href="/products?category=shoes" class="category-item">
+                                        <div class="category-icon">👟</div>
+                                        <span>Shoes</span>
+                                    </a>
+
+                                    <a href="/products?category=accessories" class="category-item">
+                                        <div class="category-icon">👜</div>
+                                        <span>Accessories</span>
+                                    </a>
+
+                                    <% } %>
+
+                </div>
+
+            </section>
+
+
+            <!-- Featured Products -->
+            <section class="featured-section container">
+
+                <div class="section-heading">
+                    <h2>Featured Products</h2>
+                    <a href="/products">View All <span aria-hidden="true">→</span></a>
+                </div>
+
+                <div class="product-grid">
+
+                    <% if (typeof products !=='undefined' && products.length) { %>
+
+                        <% products.slice(0, 5).forEach(product=> { %>
+
+                            <article class="product-card">
+
+                                <a href="/products/<%= product.id %>" class="product-image">
+                                    <% if (product.image_url) { %>
+                                        <img src="<%= product.image_url %>" alt="<%= product.name %>" loading="lazy">
+                                        <% } else { %>
+                                            <div class="image-placeholder">
+                                                Product Image
+                                            </div>
+                                            <% } %>
+
+                                                <% if (product.is_featured) { %>
+                                                    <span class="product-badge">Featured</span>
+                                                    <% } %>
+                                </a>
+
+                                <div class="product-info">
+
+                                    <h3>
+                                        <a href="/products/<%= product.id %>">
+                                            <%= product.name %>
+                                        </a>
+                                    </h3>
+
+                                    <p class="product-category">
+                                        <%= product.category_name || 'General' %>
+                                    </p>
+
+                                    <p class="product-price">
+                                        <%= new Intl.NumberFormat('en-NG', { style: 'currency' , currency: 'NGN' ,
+                                            maximumFractionDigits: 0 }).format(product.price) %>
+                                    </p>
+
+                                    <div class="product-rating">
+                                        <span aria-hidden="true">★</span>
+                                        <span>New arrival</span>
+                                    </div>
+
+                                    <form action="/cart/items" method="POST" class="add-to-cart-form">
+                                        <input type="hidden" name="productId" value="<%= product.id %>">
+
+                                        <input type="hidden" name="quantity" value="1">
+
+                                        <button type="submit" class="btn-add-cart">
+                                            🛒 Add to Cart
+                                        </button>
+                                    </form>
+
+                                </div>
+
+                            </article>
+
+                            <% }) %>
+
+                                <% } else { %>
+
+                                    <div class="empty-products">
+                                        <h3>Products coming soon</h3>
+                                        <p>Our featured products will appear here once available.</p>
+                                    </div>
+
+                                    <% } %>
+
+                </div>
+
+            </section>
+
+
+            <!-- Promotional Banner -->
+            <section class="promo-section container">
+
+                <div class="promo-content">
+                    <h2>Upgrade Your Lifestyle</h2>
+
+                    <p>Discover great deals on products you'll love.</p>
+
+                    <a href="/products" class="btn btn-dark">
+                        Explore More <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+
+            </section>
+
+        </main>
+
+        <%- include('../partials/footer') %>
+<script src="/js/main.js" defer></script>
+</body>
+
+</html>

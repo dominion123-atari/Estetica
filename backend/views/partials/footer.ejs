@@ -1,0 +1,72 @@
+<footer class="site-footer">
+
+    <div class="container footer-content">
+
+        <div class="footer-brand">
+            <a href="/" class="brand-logo footer-logo" aria-label="Estetica home">
+                <span class="logo-icon" aria-hidden="true">E</span>
+                <span class="logo-text">
+                    <strong>Estetica</strong>
+                    <small>Everyday living</small>
+                </span>
+            </a>
+            <p>Your destination for quality products and everyday essentials.</p>
+        </div>
+
+        <nav class="footer-column" aria-label="Shop">
+            <h3>Shop</h3>
+            <a href="/products">All products</a>
+            <a href="/categories">Categories</a>
+            <a href="/cart">Cart</a>
+            <a href="/orders/track">Track order</a>
+        </nav>
+
+        <nav class="footer-column" aria-label="Support">
+            <h3>Support</h3>
+            <a href="/contact">Contact us</a>
+            <a href="/contact#faqs">FAQs</a>
+            <a href="/about">About Estetica</a>
+        </nav>
+
+        <div class="footer-column footer-social">
+            <h3>Stay connected</h3>
+
+            <div class="social-links">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/2349126820100" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://www.instagram.com/YOUR_USERNAME/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <!-- X -->
+                <a href="https://x.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </div>
+
+            <form action="/newsletter/subscribe" method="POST" class="newsletter-form">
+                <label for="footer-newsletter-email" class="visually-hidden">Email address</label>
+                <input type="email" id="footer-newsletter-email" name="email" placeholder="Your email address"
+                    autocomplete="email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+        <p>&copy; <%= new Date().getFullYear() %> Estetica. All rights reserved.</p>
+        <ul>
+            <li>Secure shopping</li>
+            <li>Fast delivery</li>
+            <li>Quality products</li>
+        </ul>
+    </div>
+
+</footer>
+<script src="/js/ui.js" defer></script>

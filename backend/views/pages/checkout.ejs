@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+        <main class="checkout-page">
+
+            <div class="checkout-heading">
+                <p class="eyebrow">ALMOST THERE</p>
+                <h1>Secure Checkout</h1>
+                <p>Complete your delivery information and review your order.</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="checkout-notice error">
+                    <% if (error==='invalid-address' ) { %>
+                        Please select a valid delivery address.
+                        <% } else if (error==='order-failed' ) { %>
+                            We couldn't process your order. Please try again.
+                            <% } else { %>
+                                Something went wrong. Please try again.
+                                <% } %>
+                </div>
+                <% } %>
+
+                    <form action="/api/orders" method="POST" class="checkout-form">
+
+                        <div class="checkout-layout">
+
+                            <!-- Delivery Information -->
+                            <section class="checkout-details">
+
+                                <div class="checkout-section-heading">
+                                    <span class="checkout-step">01</span>
+                                    <div>
+                                        <h2>Delivery Address</h2>
+                                        <p>Where should we deliver your order?</p>
+                                    </div>
+                                </div>
+
+                                <% if (addresses.length> 0) { %>
+
+                                    <div class="address-list">
+
+                                        <% addresses.forEach((address, index)=> { %>
+
+                                            <label class="address-card">
+
+                                                <input type="radio" name="addressId" value="<%= address.id %>"
+                                                    <%=address.is_default || index===0 ? 'checked' : '' %>
+                                                required
+                                                >
+
+                                                <div class="address-card-content">
+
+                                                    <div class="address-card-top">
+                                                        <strong>
+                                                            <%= address.recipient_name %>
+                                                        </strong>
+
+                                                        <% if (address.is_default) { %>
+                                                            <span class="default-address-badge">
+                                                                Default
+                                                            </span>
+                                                            <% } %>
+                                                    </div>
+
+                                                    <p>
+                                                        <%= address.phone %>
+                                                    </p>
+
+                                                    <p>
+                                                        <%= address.address_line1 %>
+                                                            <% if (address.address_line2) { %>
+                                                                , <%= address.address_line2 %>
+                                                                    <% } %>
+                                                    </p>
+
+                                                    <p>
+                                                        <%= address.city %>,
+                                                            <%= address.state %>,
+                                                                <%= address.country %>
+                                                    </p>
+
+                                                </div>
+
+                                            </label>
+
+                                            <% }) %>
+
+                                    </div>
+
+                                    <a href="/addresses" class="manage-address-link">
+                                        Manage delivery addresses →
+                                    </a>
+
+                                    <% } else { %>
+
+                                        <div class="no-address-box">
+                                            <h3>No delivery address found</h3>
+                                            <p>You need to add a delivery address before placing your order.</p>
+                                            <a href="/addresses" class="btn-primary">
+                                                Add Delivery Address
+                                            </a>
+                                        </div>
+
+                                        <% } %>
+
+                                            <!-- Order Items -->
+                                            <div class="checkout-section-heading checkout-items-heading">
+                                                <span class="checkout-step">02</span>
+                                                <div>
+                                                    <h2>Review Your Items</h2>
+                                                    <p>Check the products in your order.</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="checkout-items">
+
+                                                <% items.forEach(item=> { %>
+
+                                                    <article class="checkout-item">
+
+                                                        <div class="checkout-item-image">
+                                                            <% if (item.image_url) { %>
+                                                                <img src="<%= item.image_url %>"
+                                                                    alt="<%= item.product_name %>">
+                                                                <% } else { %>
+                                                                    <span>No image</span>
+                                                                    <% } %>
+                                                        </div>
+
+                                                        <div class="checkout-item-info">
+                                                            <h3>
+                                                                <%= item.product_name %>
+                                                            </h3>
+                                                            <p>Quantity: <%= item.quantity %>
+                                                            </p>
+                                                            <span>
+                                                                ₦<%= Number(item.unit_price).toLocaleString('en-NG') %>
+                                                            </span>
+                                                        </div>
+
+                                                        <strong class="checkout-item-total">
+                                                            ₦<%= (Number(item.unit_price) *
+                                                                Number(item.quantity)).toLocaleString('en-NG') %>
+                                                        </strong>
+
+                                                    </article>
+
+                                                    <% }) %>
+
+                                            </div>
+
+                            </section>
+
+                            <!-- Order Summary -->
+                            <aside class="checkout-summary">
+
+                                <h2>Order Summary</h2>
+
+                                <p class="checkout-summary-description">
+                                    Your order details at a glance.
+                                </p>
+
+                                <div class="checkout-summary-row">
+                                    <span>Items</span>
+                                    <span>
+                                        <%= items.length %>
+                                    </span>
+                                </div>
+
+                                <div class="checkout-summary-row">
+                                    <span>Subtotal</span>
+                                    <strong>
+                                        ₦<%= Number(subtotal).toLocaleString('en-NG') %>
+                                    </strong>
+                                </div>
+
+                                <div class="checkout-summary-row">
+                                    <span>Shipping</span>
+                                    <strong>
+                                        <% if (shippingFee===0) { %>
+                                            Free
+                                            <% } else { %>
+                                                ₦<%= Number(shippingFee).toLocaleString('en-NG') %>
+                                                    <% } %>
+                                    </strong>
+                                </div>
+
+                                <div class="checkout-summary-total">
+                                    <span>Total</span>
+                                    <strong>
+                                        ₦<%= Number(total).toLocaleString('en-NG') %>
+                                    </strong>
+                                </div>
+
+                                <% if (addresses.length> 0) { %>
+
+                                    <button type="submit" class="btn-primary place-order-button">
+                                        Place Order
+                                    </button>
+
+                                    <% } else { %>
+
+                                        <button type="button" class="btn-primary place-order-button" disabled>
+                                            Add an Address to Continue
+                                        </button>
+
+                                        <% } %>
+
+                                            <p class="checkout-security-note">
+                                                Your order will be placed with payment arranged separately.
+                                            </p>
+
+                                            <a href="/cart" class="back-to-cart-link">
+                                                ← Return to Cart
+                                            </a>
+
+                            </aside>
+
+                        </div>
+
+                    </form>
+
+        </main>
+
+        <%- include('../partials/footer') %>
+
+</body>
+
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Reviews | Estetica</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0px;
+            background: var(--color-background);
+            color: var(--color-text);
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .reviews-container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        /* Page heading */
+        .page-header {
+            margin-bottom: 35px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 10px;
+            font-size: 30px;
+            color: var(--color-dark);
+        }
+
+        .page-header p {
+            margin: 0;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Messages */
+        .message {
+            padding: 15px 18px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .error {
+            background: #FEF2F2;
+            color: #B91C1C;
+            border: 1px solid #FECACA;
+        }
+
+        .success {
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .filters a {
+            padding: 11px 19px;
+            text-decoration: none;
+            color: var(--color-text-muted);
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .filters a:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .filters a.active {
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        /* Reviews card */
+        .reviews-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 30px;
+            overflow: hidden;
+        }
+
+        .reviews-card-header {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .reviews-card-header h2 {
+            margin: 0 0 8px;
+            font-size: 21px;
+            color: var(--color-dark);
+        }
+
+        .reviews-card-header p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 14px;
+        }
+
+        /* Table */
+        .reviews-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .reviews-table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: left;
+        }
+
+        .reviews-table th {
+            padding: 19px 20px;
+            background: var(--color-background);
+            color: var(--color-text-muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .reviews-table td {
+            padding: 23px 20px;
+            font-size: 14px;
+            color: var(--color-text);
+            vertical-align: middle;
+            border-bottom: 1px solid var(--color-border);
+            line-height: 1.7;
+        }
+
+        .reviews-table tbody tr {
+            transition: background 0.2s ease;
+        }
+
+        .reviews-table tbody tr:hover {
+            background: #F8FAFC;
+        }
+
+        .reviews-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Customer */
+        .customer-name {
+            display: block;
+            font-weight: 600;
+            color: var(--color-dark);
+            min-width: 130px;
+        }
+
+        .customer-email {
+            display: block;
+            margin-top: 6px;
+            color: var(--color-text-muted);
+            font-size: 12px;
+            min-width: 160px;
+        }
+
+        /* Product */
+        .product-name {
+            min-width: 130px;
+            font-weight: 600;
+        }
+
+        /* Rating */
+        .rating {
+            display: inline-block;
+            padding: 7px 11px;
+            background: #EFF6FF;
+            color: var(--color-primary);
+            border-radius: 6px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Review */
+        .review-title {
+            display: block;
+            margin-bottom: 7px;
+            color: var(--color-dark);
+            font-weight: 600;
+            min-width: 150px;
+        }
+
+        .review-comment {
+            max-width: 260px;
+            margin: 0;
+            line-height: 1.7;
+            color: var(--color-text-muted);
+            overflow-wrap: anywhere;
+        }
+
+        /* Status */
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .status.pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status.approved {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .status.rejected {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 150px;
+        }
+
+        .actions button {
+            padding: 9px 13px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: 0.2s ease;
+        }
+
+        .approve-btn {
+            background: #EFF6FF;
+            color: var(--color-primary);
+        }
+
+        .approve-btn:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .reject-btn {
+            background: #FEF2F2;
+            color: #B91C1C;
+        }
+
+        .reject-btn:hover {
+            background: #B91C1C;
+            color: var(--color-white);
+        }
+
+        /* Empty state */
+        .empty-state {
+            padding: 65px 20px;
+            text-align: center;
+            background: var(--color-background);
+            border-radius: 9px;
+        }
+
+        .empty-state h3 {
+            margin: 0 0 10px;
+            color: var(--color-dark);
+            font-size: 19px;
+        }
+
+        .empty-state p {
+            margin: 0;
+            color: var(--color-text-muted);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 22px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .reviews-card {
+                padding: 18px;
+            }
+
+            .filters {
+                gap: 8px;
+            }
+
+            .filters a {
+                padding: 10px 13px;
+            }
+
+            .reviews-table th,
+            .reviews-table td {
+                padding: 17px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <%- include('../../partials/header') %>
+
+    <main class="reviews-container">
+
+        <div class="page-header">
+            <h1>Product Reviews</h1>
+            <p>Manage and moderate customer reviews.</p>
+        </div>
+
+        <% if (error) { %>
+            <div class="message error">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <% if (success) { %>
+            <div class="message success">
+                <%= success %>
+            </div>
+        <% } %>
+
+        <div class="filters">
+
+            <a href="/admin/reviews"
+                class="<%= selectedStatus === 'all' ? 'active' : '' %>">
+                All Reviews
+            </a>
+
+            <a href="/admin/reviews?status=pending"
+                class="<%= selectedStatus === 'pending' ? 'active' : '' %>">
+                Pending
+            </a>
+
+            <a href="/admin/reviews?status=approved"
+                class="<%= selectedStatus === 'approved' ? 'active' : '' %>">
+                Approved
+            </a>
+
+            <a href="/admin/reviews?status=rejected"
+                class="<%= selectedStatus === 'rejected' ? 'active' : '' %>">
+                Rejected
+            </a>
+
+        </div>
+
+        <div class="reviews-card">
+
+            <div class="reviews-card-header">
+                <h2>Customer Reviews</h2>
+                <p>Review customer feedback and manage publication status.</p>
+            </div>
+
+            <% if (reviews.length === 0) { %>
+
+                <div class="empty-state">
+                    <h3>No reviews found</h3>
+                    <p>There are currently no reviews in this category.</p>
+                </div>
+
+            <% } else { %>
+
+                <div class="reviews-table-wrapper">
+
+                    <table class="reviews-table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Rating</th>
+                                <th>Review</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% reviews.forEach(review => { %>
+
+                                <tr>
+
+                                    <td>
+                                        <strong class="customer-name">
+                                            <%= review.customer_name %>
+                                        </strong>
+
+                                        <span class="customer-email">
+                                            <%= review.customer_email %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="product-name">
+                                            <%= review.product_name %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class="rating">
+                                            <%= review.rating %>/5
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <strong class="review-title">
+                                            <%= review.title || 'No title' %>
+                                        </strong>
+
+                                        <p class="review-comment">
+                                            <%= review.comment %>
+                                        </p>
+                                    </td>
+
+                                    <td>
+                                        <%= new Date(review.created_at).toLocaleDateString() %>
+                                    </td>
+
+                                    <td>
+                                        <span class="status <%= review.status %>">
+                                            <%= review.status %>
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="actions">
+
+                                            <% if (review.status !== 'approved') { %>
+                                                <button
+                                                    class="approve-btn"
+                                                    onclick="updateReviewStatus(<%= review.id %>, 'approved')">
+                                                    Approve
+                                                </button>
+                                            <% } %>
+
+                                            <% if (review.status !== 'rejected') { %>
+                                                <button
+                                                    class="reject-btn"
+                                                    onclick="updateReviewStatus(<%= review.id %>, 'rejected')">
+                                                    Reject
+                                                </button>
+                                            <% } %>
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </main>
+
+    <%- include('../../partials/footer') %>
+
+    <script>
+        async function updateReviewStatus(reviewId, status) {
+            const action = status === 'approved' ? 'approve' : 'reject';
+
+            if (!confirm(`Are you sure you want to ${action} this review?`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `/api/admin/reviews/${reviewId}/status`,
+                    {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ status })
+                    }
+                );
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    alert(result.message || 'Unable to update review.');
+                    return;
+                }
+
+                window.location.reload();
+
+            } catch (error) {
+                console.error('Review update error:', error);
+                alert('Something went wrong. Please try again.');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

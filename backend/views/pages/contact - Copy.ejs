@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Estetica</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="contact-page">
+
+        <section class="contact-heading">
+            <h1>Contact Us</h1>
+            <p>
+                We'd love to hear from you. Get in touch with us
+                and we'll be happy to assist.
+            </p>
+        </section>
+
+        <% if (success === '1') { %>
+            <div class="success-message">
+                Your message has been sent successfully.
+                Thank you for contacting Estetica!
+            </div>
+        <% } %>
+
+        <% if (error === 'missing-fields') { %>
+            <div class="error-message">
+                Please complete all required fields.
+            </div>
+        <% } %>
+
+        <% if (error === 'invalid-email') { %>
+            <div class="error-message">
+                Please enter a valid email address.
+            </div>
+        <% } %>
+
+        <% if (error === 'message-too-long') { %>
+            <div class="error-message">
+                Some of your entries are too long. Please shorten them.
+            </div>
+        <% } %>
+
+        <% if (error === 'send-failed') { %>
+            <div class="error-message">
+                We couldn't send your message. Please try again later.
+            </div>
+        <% } %>
+
+        <section class="contact-container">
+
+            <div class="contact-information">
+
+                <h2>Get In Touch</h2>
+
+                <p>
+                    Have a question about an order, product or anything
+                    else? Reach out to us.
+                </p>
+
+                <div class="contact-item">
+                    <h3>Email Address</h3>
+                    <p>
+                        <% if (contactEmail) { %>
+                            <a href="mailto:<%= contactEmail %>">
+                                <%= contactEmail %>
+                            </a>
+                        <% } else { %>
+                            Contact email coming soon.
+                        <% } %>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Phone Number</h3>
+                    <p>
+                        <% if (contactPhone) { %>
+                            <a href="tel:<%= contactPhone.replace(/[^\d+]/g, '') %>">
+                                <%= contactPhone %>
+                            </a>
+                        <% } else { %>
+                            Phone number coming soon.
+                        <% } %>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Our Address</h3>
+                    <p>
+                        <%= contactAddress || 'Address coming soon.' %>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Location</h3>
+                    <p>
+                        <% if (contactLocation) { %>
+                            <%= contactLocation %>
+                            <br>
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=<%= encodeURIComponent(contactLocation) %>"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                View on Google Maps
+                            </a>
+                        <% } else { %>
+                            Location coming soon.
+                        <% } %>
+                    </p>
+                </div>
+
+                <div class="contact-item">
+                    <h3>Business Hours</h3>
+                    <p>
+                        <%= contactHours || 'Business hours coming soon.' %>
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="contact-form-container">
+
+                <h2>Send Us a Message</h2>
+
+                <form action="/contact" method="POST">
+
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject *</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message *</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="7"
+                            maxlength="5000"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <!-- Hidden spam protection field -->
+                    <div hidden aria-hidden="true">
+                        <label for="website">Website</label>
+                        <input
+                            type="text"
+                            id="website"
+                            name="website"
+                            tabindex="-1"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <button type="submit">
+                        Send Message
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <section class="faq-section" id="faqs">
+
+    <h2>Frequently Asked Questions</h2>
+    <p>Here are answers to some common questions about shopping with Estetica.</p>
+
+    <div class="faq-item">
+        <h3>How do I place an order?</h3>
+        <p>Browse our products, add your preferred items to your cart and proceed to checkout.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>How can I track my order?</h3>
+        <p>Log in to your account and use your order number on our Track Order page.</p>
+        <a href="/orders/track">Track Your Order</a>
+    </div>
+
+    <div class="faq-item">
+        <h3>How long does delivery take?</h3>
+        <p>Delivery time depends on your location and order processing. Check our shipping policy for more information.</p>
+        <a href="/shipping-policy">Shipping Policy</a>
+    </div>
+
+    <div class="faq-item">
+        <h3>Can I cancel my order?</h3>
+        <p>Contact our support team as soon as possible. Cancellation depends on your order status.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>Can I change my delivery address?</h3>
+        <p>Contact our support team as soon as possible if you need to change your delivery address.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>What if I receive a damaged product?</h3>
+        <p>Please contact us with details of the issue so we can discuss the available assistance.</p>
+    </div>
+
+    <div class="faq-item">
+        <h3>How can I contact Estetica?</h3>
+        <p>You can reach us using the contact form, email or phone number displayed above.</p>
+    </div>
+
+</section>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>

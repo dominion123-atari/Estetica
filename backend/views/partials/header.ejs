@@ -1,0 +1,185 @@
+<header class="site-header" id="siteHeader">
+    <!-- Marks that JavaScript is running, so the mobile dropdown can be hidden until opened.
+         Without JavaScript the links simply wrap under the logo. -->
+    <script>document.documentElement.classList.add('nav-ready');</script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Announcement Bar (the whole bar is hidden on phones of 400px and below) -->
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <p class="announcement-promo">🚚 Free shipping on orders over ₦50,000</p>
+
+            <div class="announcement-links">
+                <a href="/orders/track">Track Order</a>
+                <span>|</span>
+
+                <% if (currentUser) { %>
+                    <a href="<%= currentUser.role === 'admin' ? '/admin/dashboard' : '/customer/dashboard' %>">
+                        My Account
+                    </a>
+                <% } else { %>
+                    <a href="/login">Login</a>
+                    <span>/</span>
+                    <a href="/register">Register</a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <div class="main-navigation">
+        <div class="container navigation-content">
+
+            <a href="/" class="brand-logo">
+                <span class="logo-icon">E</span>
+
+                <span class="logo-text">
+                    <strong>Estetica</strong>
+                    <small>EVERYDAY LIVING</small>
+                </span>
+            </a>
+
+            <!-- Desktop: inline links. Mobile: dropdown panel under the header -->
+            <nav class="nav-links" id="primaryNav" aria-label="Main navigation">
+
+                <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">
+                    Home
+                </a>
+
+                <a href="/products" class="<%= currentPath.startsWith('/products') ? 'active' : '' %>">
+                    Shop
+                </a>
+
+                <a href="/categories" class="<%= currentPath === '/categories' ? 'active' : '' %>">
+                    Categories
+                </a>
+
+                <a href="/about" class="<%= currentPath === '/about' ? 'active' : '' %>">
+                    About
+                </a>
+
+                <a href="/contact" class="<%= currentPath === '/contact' ? 'active' : '' %>">
+                    Contact
+                </a>
+
+                <!-- Account links, shown only inside the mobile dropdown -->
+                <div class="menu-extra">
+                    <a href="/orders/track">Track Order</a>
+
+                    <% if (currentUser) { %>
+                        <a href="<%= currentUser.role === 'admin' ? '/admin/dashboard' : '/customer/dashboard' %>">
+                            My Account
+                        </a>
+                    <% } else { %>
+                        <a href="/login">Login</a>
+                        <a href="/register">Register</a>
+                    <% } %>
+                </div>
+
+            </nav>
+
+            <form action="/products" method="GET" class="search-form" id="searchForm" role="search">
+                <input type="search" name="search" placeholder="Search for products..." aria-label="Search products">
+
+                <button type="submit" aria-label="Search">⌕</button>
+            </form>
+
+            <div class="nav-actions">
+
+                <!-- Search button (phones and tablets only) -->
+                <button type="button" class="icon-link header-search-btn" id="searchToggle" aria-label="Search"
+                    aria-expanded="false" aria-controls="searchForm">⌕</button>
+
+                <a href="/cart" class="icon-link cart-link" aria-label="Shopping cart">
+                    🛒
+                    <span class="cart-count">
+                        <%= typeof cartCount !=='undefined' ? cartCount : 0 %>
+                    </span>
+                </a>
+
+                <!-- Menu button (phones and tablets only), after the cart -->
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open menu"
+                    aria-expanded="false" aria-controls="primaryNav">
+                    <span class="menu-bars" aria-hidden="true"></span>
+                </button>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Dims the page behind the open dropdown; tapping it closes the menu -->
+    <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+
+    <script>
+        (function () {
+            var header = document.getElementById('siteHeader');
+            var menuBtn = document.getElementById('menuToggle');
+            var searchBtn = document.getElementById('searchToggle');
+            var overlay = document.getElementById('menuOverlay');
+            var nav = document.getElementById('primaryNav');
+            if (!header || !menuBtn || !searchBtn || !nav) return;
+
+            var searchInput = header.querySelector('.search-form input');
+            var wide = window.matchMedia('(min-width: 961px)');
+
+            function setMenu(open) {
+                header.classList.toggle('menu-open', open);
+                menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+                if (open) setSearch(false);
+            }
+
+            function setSearch(open) {
+                header.classList.toggle('search-open', open);
+                searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) {
+                    setMenu(false);
+                    if (searchInput) searchInput.focus();
+                }
+            }
+
+            menuBtn.addEventListener('click', function () {
+                setMenu(!header.classList.contains('menu-open'));
+            });
+
+            searchBtn.addEventListener('click', function () {
+                setSearch(!header.classList.contains('search-open'));
+            });
+
+            overlay.addEventListener('click', function () { setMenu(false); });
+
+            // Close the dropdown after choosing a link
+            nav.addEventListener('click', function (e) {
+                if (e.target.closest('a')) setMenu(false);
+            });
+
+            // Escape closes whatever is open
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                if (header.classList.contains('menu-open')) {
+                    setMenu(false);
+                    menuBtn.focus();
+                }
+                if (header.classList.contains('search-open')) {
+                    setSearch(false);
+                    searchBtn.focus();
+                }
+            });
+
+            // Reset when the screen grows to desktop width
+            function onResize() {
+                if (wide.matches) { setMenu(false); setSearch(false); }
+            }
+            if (wide.addEventListener) wide.addEventListener('change', onResize);
+            else wide.addListener(onResize);
+
+            // Soft shadow once the page scrolls
+            function onScroll() { header.classList.toggle('is-scrolled', window.scrollY > 4); }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        })();
+    </script>
+
+</header>

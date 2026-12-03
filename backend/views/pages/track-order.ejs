@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order | Estetica</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('../partials/header') %>
+
+    <main class="track-order-page">
+
+        <section class="page-heading">
+            <h1>Track Your Order</h1>
+            <p>Enter your order number to check your order progress.</p>
+        </section>
+
+        <section class="track-order-form">
+
+            <form action="/track-order" method="POST">
+
+                <label for="order_number">Order Number</label>
+
+                <input
+                    type="text"
+                    id="order_number"
+                    name="order_number"
+                    placeholder="Enter your order number"
+                    required
+                >
+
+                <button type="submit">Track Order</button>
+
+            </form>
+
+            <% if (error) { %>
+                <p class="error-message"><%= error %></p>
+            <% } %>
+
+        </section>
+
+        <% if (order) { %>
+
+            <section class="tracking-result">
+
+                <h2>Order #<%= order.order_number %></h2>
+
+                <p>
+                    Status:
+                    <strong><%= order.status %></strong>
+                </p>
+
+                <p>
+                    Order Date:
+                    <%= new Date(order.placed_at).toLocaleDateString() %>
+                </p>
+
+                <h3>Ordered Products</h3>
+
+                <% order.items.forEach(item => { %>
+
+                    <div class="tracking-item">
+                        <p><%= item.product_name %></p>
+                        <p>Quantity: <%= item.quantity %></p>
+                        <p>
+                            Unit Price: ₦<%= Number(item.unit_price).toLocaleString() %>
+                        </p>
+                    </div>
+
+                <% }) %>
+
+                <h3>
+                    Total: ₦<%= Number(order.total_amount).toLocaleString() %>
+                </h3>
+
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <%- include('../partials/footer') %>
+
+</body>
+</html>
