@@ -22,10 +22,6 @@ router.get(
     passwordResetController.showForgotPasswordPage
 );
 
-router.post(
-    '/forgot-password',
-    passwordResetController.forgotPassword
-);
 
 // Forgot password
 router.get('/forgot-password', passwordResetController.showForgotPasswordPage);

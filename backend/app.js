@@ -5,6 +5,7 @@ const path = require('path');
 const cartModel = require('./models/cartModel');
 
 const app = express();
+app.set('trust proxy', 1); // Trust first proxy for secure cookies in production
 
 // Load environment variables before configuring the application
 if (!process.env.SESSION_SECRET) {
